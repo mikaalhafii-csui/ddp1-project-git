@@ -1,7 +1,7 @@
 ## 👥 Anggota Kelompok
-1. **[Brava Marenno Ardhani (2606806332)]** (`@bravamarenno`) — *Backend OOP & Simulasi Logika (`models.py`)*
+1. **[Brava Marenno Ardhani (2606806332)]** (`@bravamarenno`) — *Interface Web Streamlit (HTML & CSS), Backend OOP & Simulasi Logika (`models.py`)*
 2. **[Mikaal Hafii Ramadhan (2606805935)]** (`@mikaalhafii-csui`) — *Penyimpanan JSON & Analitik Data (`storage.py`, `analytics.py`)*
-3. **[Intan Auliyaa Sari (2606887802)]** (`@intanauliyaa`) — *Antarmuka Web Streamlit, Deployment & Dokumentasi (`app.py`, `README.md`)*
+3. **[Intan Auliyaa Sari (2606887802)]** (`@intanauliyaa`) — *Interface Web Streamlit, Deployment & Dokumentasi (`app.py`, `README.md`)*
 
 # 🅿️ Smart Parking Monitor — Fasilkom UI
 
