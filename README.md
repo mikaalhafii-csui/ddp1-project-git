@@ -1,6 +1,6 @@
 ## 👥 Anggota Kelompok
 1. **[Brava Marenno Ardhani (2606806332)]** (`@bravamarenno`) — *Interface Web Streamlit (HTML & CSS), Backend OOP & Simulasi Logika (`models.py`, `app.py`)*
-2. **[Mikaal Hafii Ramadhan (2606805935)]** (`@mikaalhafii-csui`) — *Penyimpanan JSON & Analitik Data (`storage.py`, `analytics.py`)*
+2. **[Mikaal Hafii Ramadhan (2606805935)]** (`@mikaalhafii-csui`) — *Penyimpanan Supabase & Analitik Data (`storage.py`, `analytics.py`)*
 3. **[Intan Auliyaa Sari (2606887802)]** (`@intanauliyaa`) — *Interface Web Streamlit, Deployment & Dokumentasi (`app.py`, `README.md`)*
 
 # 🅿️ Smart Parking Monitor — Fasilkom UI
@@ -14,10 +14,10 @@ Mahasiswa dan civitas akademika Fasilkom UI sering mengalami kesulitan mengetahu
 
 ## ✨ Fitur Utama
 1. **Simulasi Sensor Gerbang (Masuk & Keluar):** Mencatat kendaraan masuk beserta timestamp otomatis dan memindahkan data ke log riwayat saat kendaraan keluar.
-2. **Peta Visual Slot Real-Time:** Menampilkan status tiap kode slot (`GB-01`, `GL-01`, `MB-01`, dst.) dengan indikator warna hijau (Kosong) dan merah (Terisi beserta plat nomor).
-3. **Sistem Rekomendasi Otomatis:** Memberikan peringatan dan menyarankan zona parkir alternatif dengan kuota terbanyak ketika suatu zona hampir atau sudah penuh (sisa ≤ 2 slot).
-4. **Pencarian Lokasi Kendaraan:** Memudahkan pengguna melacak posisi slot dan waktu masuk kendaraan hanya dengan mengetikkan plat nomor.
-5. **Analitik Kepadatan & Penyimpanan Persisten:** Menampilkan grafik batang perbandingan slot terisi vs kosong menggunakan `Pandas` serta menyimpan seluruh state ke file `JSON`.
+2. **Peta Visual Slot Real-Time:** Menampilkan status tiap kode slot (`GB-01`, `GL-01`, `MB-01`, dst.); plat nomor disamarkan untuk pengunjung dan ditampilkan lengkap hanya bagi Admin.
+3. **Sistem Rekomendasi Otomatis:** Menyarankan zona parkir dengan slot tersedia terbanyak.
+4. **Pencarian Lokasi Kendaraan:** Admin Satpam dapat melacak posisi slot dan waktu masuk kendaraan berdasarkan plat nomor.
+5. **Analitik Kepadatan & Penyimpanan Persisten:** Menampilkan grafik kepadatan menggunakan `Pandas` serta menyimpan state bersama ke Supabase PostgreSQL.
 
 ## 🚀 Cara Menjalankan di Komputer Lokal (macOS / Windows)
 1. **Clone repository ini:**
@@ -27,6 +27,52 @@ Mahasiswa dan civitas akademika Fasilkom UI sering mengalami kesulitan mengetahu
   - Windows: `python -m venv venv` lalu `venv\Scripts\activate`
 3. **Install library:** `pip install -r requirements.txt`
 4. **Jalankan aplikasi:** `streamlit run app.py`
+
+## 🔐 Mode Publik dan Admin Satpam
+
+Pengunjung langsung masuk ke mode publik tanpa login. Pengunjung dapat melihat
+status slot dengan nomor plat tersamar, biaya berjalan, dan mengirim laporan
+kendala. Admin Satpam login melalui sidebar untuk check-in/check-out, mengatur
+status `Blocked / Maintenance` atau `Reserved / VIP`, memindahkan kendaraan
+dengan drag-and-drop tanpa mengubah waktu masuk, dan menindaklanjuti laporan.
+Kendaraan yang melewati 12 jam diberi peringatan overstay.
+
+### Menyiapkan Supabase
+
+Data bersama disimpan di Supabase agar semua sesi membaca state yang sama.
+Setiap perubahan parkir menggunakan versi state agar dua tindakan bersamaan
+tidak saling menimpa.
+
+1. Buat project Supabase, lalu buka **SQL Editor** dan jalankan seluruh isi
+   `supabase/schema.sql`.
+2. Salin URL project dan `service_role` key dari Supabase. Simpan keduanya
+   hanya di Streamlit Secrets; jangan masukkan key ke source code atau commit.
+3. Tambahkan Secrets berikut pada **Streamlit Community Cloud → App settings →
+   Secrets** (contoh lokal tersedia di `.streamlit/secrets.toml.example`):
+
+   ```toml
+   [supabase]
+   url = "https://YOUR_PROJECT_ID.supabase.co"
+   service_role_key = "YOUR_SUPABASE_SERVICE_ROLE_KEY"
+
+   [admin]
+   username = "satpam"
+   password = "GUNAKAN_PASSWORD_UNIK_YANG_PANJANG"
+   ```
+
+4. Untuk menjalankan lokal, salin contoh tersebut menjadi
+   `.streamlit/secrets.toml`, isi nilai sebenarnya, lalu jalankan
+   `streamlit run app.py`. File Secrets lokal diabaikan oleh Git.
+5. Commit `requirements.txt`, folder `supabase/`, dan perubahan aplikasi, lalu
+   redeploy. Pada inisialisasi pertama, aplikasi mengimpor `parking_data.json`
+   lokal jika tersedia; jika tidak, aplikasi membuat area parkir kosong
+   dengan kapasitas bawaan.
+
+Browser memperbarui tampilan otomatis setiap 5 detik. Aksi admin dan laporan
+disimpan langsung ke Supabase. Nomor plat lengkap hanya digunakan server dan
+tampilan Admin; mode publik hanya menampilkan plat tersamar. API key
+`service_role` harus tetap menjadi secret server dan tidak boleh dibagikan
+melalui browser atau repository.
 
 ## 🌐 Tautan Demo & Video Presentasi
 * **Live Website:** `[Tempelkan Link Streamlit Cloud Kalian di Sini]`

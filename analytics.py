@@ -6,11 +6,18 @@ def buat_dataframe_kepadatan(zonas):
         total = len(zona.slots)
         terisi = zona.hitung_terisi()
         kosong = zona.hitung_kosong()
-        persentase = round((terisi / total) * 100, 1) if total > 0 else 0
+        dibatasi = sum(
+            1
+            for slot in zona.slots
+            if slot.kendaraan is None and slot.status != "available"
+        )
+        kapasitas_aktif = total - dibatasi
+        persentase = round((terisi / kapasitas_aktif) * 100, 1) if kapasitas_aktif else 0
         data.append({
             "Zona Parkir": nama,
             "Terisi": terisi,
             "Kosong": kosong,
+            "Blocked / VIP": dibatasi,
             "Kepadatan (%)": persentase
         })
     return pd.DataFrame(data)
