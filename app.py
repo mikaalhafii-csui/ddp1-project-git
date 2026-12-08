@@ -1251,7 +1251,7 @@ def render_main_content(page, is_admin):
         st.error("Halaman ini hanya tersedia untuk Admin Satpam.")
 
 
-st.sidebar.header("Smart Parking")
+st.sidebar.header("Smart Parking Monitor")
 is_admin = bool(st.session_state.get("admin_authenticated", False))
 if is_admin:
     st.sidebar.success("Mode Admin Satpam")
@@ -1295,7 +1295,7 @@ if not is_admin:
     )
 if not is_admin:
     st.sidebar.divider()
-    with st.sidebar.expander("Login Admin Satpam"):
+    with st.sidebar.expander("Login Admin"):
         with st.form("admin_login_form"):
             username_input = st.text_input("Username")
             password_input = st.text_input("Password", type="password")
