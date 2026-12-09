@@ -60,6 +60,7 @@ declare
     saved_version bigint;
     current_version bigint;
 begin
+    -- Pembaruan bersyarat membuat pemeriksaan versi dan penyimpanan berlangsung atomik.
     update public.parking_state
     set state = p_state,
         version = version + 1,

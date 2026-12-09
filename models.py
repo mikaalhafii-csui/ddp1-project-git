@@ -9,6 +9,7 @@ PLATE_PATTERN = re.compile(r"^([A-Z]{1,2})(\d{1,4})([A-Z]{1,3})$")
 
 
 def normalisasi_plat(plat_nomor):
+    # Format baku membuat plat dapat dibandingkan secara konsisten di seluruh alur.
     normalized = re.sub(r"\s+", "", plat_nomor or "").upper()
     match = PLATE_PATTERN.fullmatch(normalized)
     if match is None:
@@ -56,6 +57,7 @@ def pindahkan_kendaraan(zonas, kode_sumber, kode_tujuan):
     if ("Mobil" in source_zone) != ("Mobil" in target_zone):
         raise ValueError("Kendaraan hanya dapat dipindahkan ke zona dengan jenis kendaraan yang sama.")
 
+    # Waktu masuk ikut dipindahkan agar relokasi tidak memulai ulang hitungan biaya.
     target.kendaraan = source.kendaraan
     target.waktu_masuk = source.waktu_masuk
     source.kendaraan = None
