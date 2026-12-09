@@ -1,34 +1,33 @@
-## 👥 Anggota Kelompok
-1. **[Brava Marenno Ardhani (2606806332)]** (`@bravamarenno`) — *Backend OOP & Simulasi Logika (`models.py`)*
-2. **[Mikaal Hafii Ramadhan (2606805935)]** (`@mikaalhafii-csui`) — *Penyimpanan Supabase & Analitik Data (`storage.py`, `analytics.py`)*
-3. **[Intan Auliyaa Sari (2606887802)]** (`@intanauliyaa`) — *Antarmuka Web Streamlit, Deployment & Dokumentasi (`app.py`, `README.md`)*
+## Nama Anggota Kelompok
+1. **Brava Marenno Ardhani (2606806332)** (`@bravamarenno`) — *Interface Web Streamlit (HTML & CSS), Backend OOP & Simulasi Logika (`models.py`, `app.py`)*
+2. **Mikaal Hafii Ramadhan (2606805935)** (`@mikaalhafii-csui`) — *Penyimpanan Supabase & Analitik Data (`storage.py`, `analytics.py`)*
+3. **Intan Auliyaa Sari (2606887802)** (`@intanauliyaa`) — *Interface Web Streamlit, Deployment & Dokumentasi (`app.py`, `README.md`)*
 
-# 🅿️ Smart Parking Monitor — Fasilkom UI
+# EZPARK - Smart Parking Monitor
 
-Aplikasi web berbasis Python untuk memantau ketersediaan slot parkir di lingkungan Fakultas Ilmu Komputer Universitas Indonesia (Fasilkom UI) secara *real-time*, dilengkapi dengan fitur rekomendasi pindah zona otomatis, pelacakan lokasi kendaraan, dan analitik kepadatan parkir.
+EZPARK adalah aplikasi web berbasis Python untuk memantau ketersediaan slot parkir di lingkungan Fakultas Ilmu Komputer Universitas Indonesia (Fasilkom UI) secara *real-time*, dilengkapi dengan fitur rekomendasi pindah zona otomatis, pelacakan lokasi kendaraan, dan analitik kepadatan parkir.
 
 Proyek ini dikembangkan untuk memenuhi tugas akhir *Authentic Assessment* mata kuliah **Dasar-Dasar Pemrograman 1 (DDP 1)**.
 
-## 🎯 Latar Belakang Masalah
+## Latar Belakang Masalah
 Mahasiswa dan civitas akademika Fasilkom UI sering mengalami kesulitan mengetahui ketersediaan lahan parkir (baik di area **Motor Gedung Baru**, **Motor Gedung Lama**, maupun **Mobil Fasilkom**) sebelum masuk ke area parkir. Hal ini sering menyebabkan penumpukan kendaraan di satu titik ketika lahan ternyata sudah penuh.
 
-## ✨ Fitur Utama
+## Fitur Utama
 1. **Simulasi Sensor Gerbang (Masuk & Keluar):** Mencatat kendaraan masuk beserta timestamp otomatis dan memindahkan data ke log riwayat saat kendaraan keluar.
 2. **Peta Visual Slot Real-Time:** Menampilkan status tiap kode slot (`GB-01`, `GL-01`, `MB-01`, dst.); plat nomor disamarkan untuk pengunjung dan ditampilkan lengkap hanya bagi Admin.
 3. **Sistem Rekomendasi Otomatis:** Menyarankan zona parkir dengan slot tersedia terbanyak.
 4. **Pencarian Lokasi Kendaraan:** Admin Satpam dapat melacak posisi slot dan waktu masuk kendaraan berdasarkan plat nomor.
 5. **Analitik Kepadatan & Penyimpanan Persisten:** Menampilkan grafik kepadatan menggunakan `Pandas` serta menyimpan state bersama ke Supabase PostgreSQL.
+6. **Pantauan Durasi & Tarif:** Selain menampilkan status slot kosong atau terisi, sistem otomatis menghitung durasi parkir sejak kendaraan masuk beserta estimasi tarifnya (mulai Rp3.000). Fitur ini membantu pengendara memantau biaya parkir mereka sekaligus memudahkan petugas untuk mendeteksi kendaraan yang parkir terlalu lama (overstay di atas 12 jam).
 
-## 🚀 Cara Menjalankan di Komputer Lokal (macOS / Windows)
-1. **Clone repository ini:**
-  `git clone https://github.com/USERNAME_KETUA/fasilkom-smart-parking.git`
-2. **Buat dan aktifkan Virtual Environment:**
-  - macOS / Linux: `python3 -m venv venv && source venv/bin/activate`
-  - Windows: `python -m venv venv` lalu `venv\Scripts\activate`
-3. **Install library:** `pip install -r requirements.txt`
-4. **Jalankan aplikasi:** `streamlit run app.py`
+   <img width="1304" height="646" alt="PHOTO-2026-12-09-21-12-10" src="https://github.com/user-attachments/assets/c6fe8bc2-ea97-4e28-831e-162c05b8dcf9" />
 
-## 🔐 Mode Publik dan Admin Satpam
+ <img width="1304" height="646" alt="PHOTO-2026-12-09-21-14-51" src="https://github.com/user-attachments/assets/c546265d-b968-424d-acaa-631bbaee7283" />
+
+   <img width="1304" height="646" alt="PHOTO-2026-12-09-21-15-05" src="https://github.com/user-attachments/assets/0255c5cc-be37-4b86-890f-58b5203c22d1" />
+
+   
+## Mode Publik dan Admin Satpam
 
 Pengunjung langsung masuk ke mode publik tanpa login. Pengunjung dapat melihat
 status slot dengan nomor plat tersamar, biaya berjalan, dan mengirim laporan
@@ -74,7 +73,7 @@ tampilan Admin; mode publik hanya menampilkan plat tersamar. API key
 `service_role` harus tetap menjadi secret server dan tidak boleh dibagikan
 melalui browser atau repository.
 
-## 🌐 Tautan Demo & Video Presentasi
+## Tautan Demo & Video Presentasi
 * **Live Website:** `[Tempelkan Link Streamlit Cloud Kalian di Sini]`
 * **Video Demonstrasi (YouTube):** `[Tempelkan Link Video YouTube Kalian di Sini]`
 
