@@ -11,6 +11,7 @@ def buat_dataframe_kepadatan(zonas):
             for slot in zona.slots
             if slot.kendaraan is None and slot.status != "available"
         )
+        # Slot yang diblokir atau dipesan tidak dihitung sebagai kapasitas parkir aktif.
         kapasitas_aktif = total - dibatasi
         persentase = round((terisi / kapasitas_aktif) * 100, 1) if kapasitas_aktif else 0
         data.append({

@@ -1,3 +1,4 @@
+# BAGIAN 1: LIBRARY, KONFIGURASI, DAN KONSTANTA APLIKASI
 import base64
 import hmac
 import io
@@ -48,6 +49,7 @@ REPORT_STATUSES = {
 }
 
 
+# BAGIAN 2: PERSIAPAN ASET GAMBAR DAN TAMPILAN
 @st.cache_data
 def image_base64(path):
     if not os.path.exists(path):
@@ -372,6 +374,7 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
 st.logo("assets/fasilkom.png", size="large")
 
 
+# BAGIAN 3: FUNGSI BANTUAN DAN KOMPONEN VISUAL SLOT
 def admin_credentials():
     try:
         config = st.secrets["admin"]
@@ -381,6 +384,7 @@ def admin_credentials():
 
 
 def save_current_state(zonas, riwayat, version):
+    # Supabase menolak versi lama agar sesi lain tidak menimpa data parkir yang lebih baru.
     try:
         return save_data(zonas, riwayat, version)
     except ConcurrentUpdateError as exc:
@@ -483,6 +487,7 @@ def slot_card_html(slot, zona, is_admin, is_top_row):
     return f'<div class="parking-bay-card {bay_class}{overstay_class}">{inner}</div>'
 
 
+# BAGIAN 4: AKSI ADMIN UNTUK CHECK-IN, CHECK-OUT, DAN STATUS SLOT
 @st.dialog("Kelola Petak Parkir")
 def manage_slot_dialog(nama_zona, kode_slot):
     try:
@@ -568,6 +573,7 @@ def manage_slot_dialog(nama_zona, kode_slot):
             st.rerun()
 
 
+# BAGIAN 5: HALAMAN HOME DAN PETA PARKIR
 def render_home(zonas, riwayat, is_admin):
     total_slots = sum(len(zona.slots) for zona in zonas.values())
     occupied = sum(zona.hitung_terisi() for zona in zonas.values())
@@ -838,6 +844,7 @@ def render_parking_map(zonas, is_admin):
     live_timer_script()
 
 
+# BAGIAN 6: RELOKASI KENDARAAN DENGAN DRAG-AND-DROP
 SORTABLE_STYLE = """
 .sortable-component {
     display: grid !important;
@@ -922,6 +929,7 @@ def render_relocation(zonas, riwayat, version):
     if not result:
         return
 
+    # Validasi seluruh hasil drag-and-drop sebelum mengubah data parkir di memori.
     destination_by_token = {}
     malformed = False
     for container in result:
@@ -979,6 +987,7 @@ def render_relocation(zonas, riwayat, version):
     st.rerun()
 
 
+# BAGIAN 7: PELAPORAN MASALAH DAN TINDAK LANJUT ADMIN
 def render_quick_report(zonas):
     st.markdown(
         '<div class="parking-hero"><h2>Ada kendala di area parkir?</h2>'
@@ -1040,6 +1049,7 @@ def render_admin_reports():
                 st.rerun()
 
 
+# BAGIAN 8: ANALITIK, RIWAYAT, DAN ALAT DEMO ADMIN
 def render_analytics(zonas, riwayat):
     df_kepadatan = buat_dataframe_kepadatan(zonas)
     total_keluar = len(riwayat)
@@ -1194,8 +1204,10 @@ def render_admin_demo():
             st.rerun()
 
 
+# BAGIAN 9: PEMUATAN HALAMAN DAN PEMBARUAN DATA BERKALA
 @st.fragment(run_every="5s")
 def render_main_content(page, is_admin):
+    # Perbarui data yang ditampilkan secara berkala tanpa pengguna memuat ulang halaman.
     try:
         zonas, riwayat, version = load_data()
     except StorageConfigurationError as exc:
@@ -1251,7 +1263,9 @@ def render_main_content(page, is_admin):
         st.error("Halaman ini hanya tersedia untuk Admin Satpam.")
 
 
+# BAGIAN 10: ROLE PENGGUNA, NAVIGASI, DAN LOGIN ADMIN
 st.sidebar.header("Smart Parking Monitor")
+# Mode publik menjadi tampilan awal; login membuka menu dan aksi khusus Admin.
 is_admin = bool(st.session_state.get("admin_authenticated", False))
 if is_admin:
     st.sidebar.success("Mode Admin Satpam")

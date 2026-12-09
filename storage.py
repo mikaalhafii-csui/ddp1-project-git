@@ -54,6 +54,7 @@ def _supabase_client():
 
 
 def _serialize_state(zonas, riwayat):
+    # Simpan data dalam format JSON, bukan sebagai objek model Python.
     return {
         "zonas": {
             nama: {
@@ -68,6 +69,7 @@ def _serialize_state(zonas, riwayat):
 
 
 def _deserialize_state(state):
+    # Bentuk kembali objek model dari salinan data bersama di database.
     zonas = {}
     for nama, zona_data in state["zonas"].items():
         tarif = zona_data.get("tarif_per_jam", 3000 if "Mobil" in nama else 2000)
@@ -122,6 +124,7 @@ def _load_state_row(client):
 
 
 def save_data(zonas, riwayat, expected_version):
+    # RPC database membandingkan versi dan menyimpan data secara atomik.
     response = _supabase_client().rpc(
         "save_parking_state",
         {
