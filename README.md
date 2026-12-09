@@ -3,9 +3,9 @@
 2. **Mikaal Hafii Ramadhan (2606805935)** (`@mikaalhafii-csui`) — *Penyimpanan Supabase & Analitik Data (`storage.py`, `analytics.py`)*
 3. **Intan Auliyaa Sari (2606887802)** (`@intanauliyaa`) — *Interface Web Streamlit, Deployment & Dokumentasi (`app.py`, `README.md`)*
 
-# Smart Parking Monitor — Fasilkom UI
+# EZPARK - Smart Parking Monitor
 
-Aplikasi web berbasis Python untuk memantau ketersediaan slot parkir di lingkungan Fakultas Ilmu Komputer Universitas Indonesia (Fasilkom UI) secara *real-time*, dilengkapi dengan fitur rekomendasi pindah zona otomatis, pelacakan lokasi kendaraan, dan analitik kepadatan parkir.
+EZPARK adalah aplikasi web berbasis Python untuk memantau ketersediaan slot parkir di lingkungan Fakultas Ilmu Komputer Universitas Indonesia (Fasilkom UI) secara *real-time*, dilengkapi dengan fitur rekomendasi pindah zona otomatis, pelacakan lokasi kendaraan, dan analitik kepadatan parkir.
 
 Proyek ini dikembangkan untuk memenuhi tugas akhir *Authentic Assessment* mata kuliah **Dasar-Dasar Pemrograman 1 (DDP 1)**.
 
