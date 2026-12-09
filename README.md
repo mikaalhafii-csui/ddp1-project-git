@@ -18,16 +18,15 @@ Mahasiswa dan civitas akademika Fasilkom UI sering mengalami kesulitan mengetahu
 3. **Sistem Rekomendasi Otomatis:** Menyarankan zona parkir dengan slot tersedia terbanyak.
 4. **Pencarian Lokasi Kendaraan:** Admin Satpam dapat melacak posisi slot dan waktu masuk kendaraan berdasarkan plat nomor.
 5. **Analitik Kepadatan & Penyimpanan Persisten:** Menampilkan grafik kepadatan menggunakan `Pandas` serta menyimpan state bersama ke Supabase PostgreSQL.
+6. **Pantauan Durasi & Tarif:** Selain menampilkan status slot kosong atau terisi, sistem otomatis menghitung durasi parkir sejak kendaraan masuk beserta estimasi tarifnya (mulai Rp3.000). Fitur ini membantu pengendara memantau biaya parkir mereka sekaligus memudahkan petugas untuk mendeteksi kendaraan yang parkir terlalu lama (overstay di atas 12 jam).
 
-## Cara Menjalankan di Komputer Lokal (macOS / Windows)
-1. **Clone repository ini:**
-  `git clone https://github.com/USERNAME_KETUA/fasilkom-smart-parking.git`
-2. **Buat dan aktifkan Virtual Environment:**
-  - macOS / Linux: `python3 -m venv venv && source venv/bin/activate`
-  - Windows: `python -m venv venv` lalu `venv\Scripts\activate`
-3. **Install library:** `pip install -r requirements.txt`
-4. **Jalankan aplikasi:** `streamlit run app.py`
+   <img width="1600" height="837" alt="PHOTO-2026-12-09-21-12-10" src="https://github.com/user-attachments/assets/c6fe8bc2-ea97-4e28-831e-162c05b8dcf9" />
 
+ <img width="1302" height="646" alt="PHOTO-2026-12-09-21-14-51" src="https://github.com/user-attachments/assets/c546265d-b968-424d-acaa-631bbaee7283" />
+
+   <img width="1304" height="646" alt="PHOTO-2026-12-09-21-15-05" src="https://github.com/user-attachments/assets/0255c5cc-be37-4b86-890f-58b5203c22d1" />
+
+   
 ## Mode Publik dan Admin Satpam
 
 Pengunjung langsung masuk ke mode publik tanpa login. Pengunjung dapat melihat
