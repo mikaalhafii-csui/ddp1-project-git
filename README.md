@@ -20,11 +20,11 @@ Mahasiswa dan civitas akademika Fasilkom UI sering mengalami kesulitan mengetahu
 5. **Analitik Kepadatan & Penyimpanan Persisten:** Menampilkan grafik kepadatan menggunakan `Pandas` serta menyimpan state bersama ke Supabase PostgreSQL.
 6. **Pantauan Durasi & Tarif:** Selain menampilkan status slot kosong atau terisi, sistem otomatis menghitung durasi parkir sejak kendaraan masuk beserta estimasi tarifnya (mulai Rp3.000). Fitur ini membantu pengendara memantau biaya parkir mereka sekaligus memudahkan petugas untuk mendeteksi kendaraan yang parkir terlalu lama (overstay di atas 12 jam).
 
-   <img width="1300" height="640" alt="PHOTO-2026-12-09-21-12-10" src="https://github.com/user-attachments/assets/c6fe8bc2-ea97-4e28-831e-162c05b8dcf9" />
+   <img width="1304" height="646" alt="PHOTO-2026-12-09-21-12-10" src="https://github.com/user-attachments/assets/c6fe8bc2-ea97-4e28-831e-162c05b8dcf9" />
 
- <img width="130" height="640" alt="PHOTO-2026-12-09-21-14-51" src="https://github.com/user-attachments/assets/c546265d-b968-424d-acaa-631bbaee7283" />
+ <img width="1304" height="646" alt="PHOTO-2026-12-09-21-14-51" src="https://github.com/user-attachments/assets/c546265d-b968-424d-acaa-631bbaee7283" />
 
-   <img width="1300" height="640" alt="PHOTO-2026-12-09-21-15-05" src="https://github.com/user-attachments/assets/0255c5cc-be37-4b86-890f-58b5203c22d1" />
+   <img width="1304" height="646" alt="PHOTO-2026-12-09-21-15-05" src="https://github.com/user-attachments/assets/0255c5cc-be37-4b86-890f-58b5203c22d1" />
 
    
 ## Mode Publik dan Admin Satpam
