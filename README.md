@@ -74,6 +74,6 @@ tampilan Admin; mode publik hanya menampilkan plat tersamar. API key
 melalui browser atau repository.
 
 ## Tautan Demo & Video Presentasi
-* **Live Website:** `[Tempelkan Link Streamlit Cloud Kalian di Sini]`
-* **Video Demonstrasi (YouTube):** `[Tempelkan Link Video YouTube Kalian di Sini]`
+* **Live Website:** `our-ddp1-final-project.streamlit.app`
+* **Video Demonstrasi (YouTube):** `(https://youtube.com/watch?v=UuieXDJBvr8&si=S6yJIEHIdnyzfyk1)`
 
